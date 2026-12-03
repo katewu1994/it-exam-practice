@@ -1,4 +1,4 @@
-import { isAnswerCorrect, refreshAnswerRecords } from '../core/answers.js';
+import { gradeAnswer, refreshAnswerRecords } from '../core/answers.js';
 import { EXAM } from '../core/config.js';
 import { loadStudyData } from '../core/data.js';
 import { displayedAnswer, displayedOptionLabel, escapeHtml, formatExplanation } from '../core/format.js';
@@ -11,6 +11,7 @@ import {
   saveMarkedQuestions,
   saveMemorizationMode,
 } from '../core/storage.js';
+import { renderRowInputs, renderRowTranslation, rowAnswerText } from './row-question.js';
 
 const LEGACY_AMBIGUOUS_QUESTIONS = new Set([64, 85, 119]);
 
@@ -77,7 +78,7 @@ export function initQuestionPage() {
 
   function updateAnsweredCount() {
     const records = Object.values(state.answerRecords);
-    answeredCount.textContent = records.filter((record) => record.answers.length > 0).length;
+    answeredCount.textContent = records.filter((record) => record.answers.length > 0 && record.isCorrect !== null).length;
     correctCount.textContent = records.filter((record) => record.isCorrect === true).length;
   }
 
@@ -97,7 +98,7 @@ export function initQuestionPage() {
       : state.answerRecords[question.id] || { answers: [], isCorrect: null };
     const recordedAnswers = new Set(record.answers);
     const isMarked = state.markedQuestionIds.has(question.id);
-    const displayedChoices = createQuestionOrder(question, state.choiceOrders);
+    const displayedChoices = question.rows ? question.choices : createQuestionOrder(question, state.choiceOrders);
     const reviewNotice = reviewNotices(solution, displayedChoices);
     position.textContent = currentIndex + 1;
     updateAnsweredCount();
@@ -108,24 +109,30 @@ export function initQuestionPage() {
     const secondaryLanguage = englishFirst ? 'zh-CN' : 'en';
     const primaryCategory = englishFirst ? question.category : question.categoryZh;
     const secondaryCategory = englishFirst ? question.categoryZh : question.category;
-    const primaryChoices = displayedChoices.map((choice, index) => `
+    const primaryChoices = question.rows
+      ? renderRowInputs(question, recordedAnswers, state.memorizationMode)
+      : displayedChoices.map((choice, index) => `
       <button class="choice${recordedAnswers.has(choice.label) ? ' user-selected' : ''}${record.isCorrect === true ? ' user-correct' : record.isCorrect === false ? ' user-incorrect' : ''}" type="button" data-answer="${choice.label}" aria-pressed="${recordedAnswers.has(choice.label)}" ${state.memorizationMode ? 'disabled' : ''}>
         <span class="choice-label">${displayedOptionLabel(index)}</span>
         <p lang="${EXAM.primaryLanguage}">${escapeHtml(englishFirst ? choice.text : choice.textZh)}</p>
       </button>`).join('');
-    const secondaryChoices = displayedChoices.map((choice, index) => `<li><strong>${displayedOptionLabel(index)}.</strong> ${escapeHtml(englishFirst ? choice.textZh : choice.text)}</li>`).join('');
+    const secondaryChoices = question.rows
+      ? renderRowTranslation(question)
+      : '<ul>' + displayedChoices.map((choice, index) => `<li><strong>${displayedOptionLabel(index)}.</strong> ${escapeHtml(englishFirst ? choice.textZh : choice.text)}</li>`).join('') + '</ul>';
     const answerFeedback = state.memorizationMode
       ? '<p class="answer-feedback">背题版：直接显示题库答案，不计入作答记录。</p>'
+      : question.rows && recordedAnswers.size && recordedAnswers.size < question.rows.length
+      ? `<p class="answer-feedback">已选择 ${recordedAnswers.size} / ${question.rows.length} 项，请继续作答。</p>`
       : record.isCorrect === true
       ? '<p class="answer-feedback correct">本题回答正确，已记录。</p>'
       : record.isCorrect === false
-        ? '<p class="answer-feedback incorrect">当前选择不正确，已记录；可继续增减选项。</p>'
+        ? `<p class="answer-feedback incorrect">当前选择不正确，已记录；${question.rows ? '可调整各行答案' : '可继续增减选项'}。</p>`
         : '';
     const result = solution ? [
       `<details class="result" aria-label="答案"${state.memorizationMode ? ' open' : ''}>`,
       '<summary>查看答案与解析</summary>',
       '<div class="result-content">',
-      '<div class="answer-line"><span>答案</span><strong>' + displayedAnswer(solution.answer, displayedChoices) + '</strong></div>',
+      '<div class="answer-line"><span>答案</span><strong>' + (question.rows ? rowAnswerText(solution.answer, displayedChoices) : displayedAnswer(solution.answer, displayedChoices)) + '</strong></div>',
       reviewNotice,
       '<p class="explanation-text">' + formatExplanation(solution.explanationZh, displayedChoices) + '</p>',
       '</div></details>',
@@ -153,7 +160,7 @@ export function initQuestionPage() {
           <div class="translation" lang="${secondaryLanguage}">
             ${secondaryCategory ? `<h2>${escapeHtml(secondaryCategory)}</h2>` : ''}
             <p>${escapeHtml(englishFirst ? question.promptZh : question.prompt)}</p>
-            <ul>${secondaryChoices}</ul>
+            ${secondaryChoices}
           </div>
         </details>
         ${result}
@@ -180,25 +187,37 @@ export function initQuestionPage() {
       markButton.lastElementChild.textContent = willBeMarked ? '已标记' : '标记此题';
     });
 
+    function recordSelection(answers) {
+      if (answers.size) {
+        const selected = [...answers].sort();
+        state.answerRecords[question.id] = { answers: selected, isCorrect: gradeAnswer(selected, solution) };
+      } else {
+        delete state.answerRecords[question.id];
+      }
+      saveAnswerRecords(state.answerRecords);
+      render();
+    }
+
     view.querySelectorAll('[data-answer]').forEach((choice) => {
       choice.addEventListener('click', () => {
         if (state.memorizationMode) return;
-        const answers = new Set(state.answerRecords[question.id]?.answers || []);
         const label = choice.dataset.answer;
-        if (answers.has(label)) answers.delete(label);
-        else answers.add(label);
+        if (recordedAnswers.has(label)) recordedAnswers.delete(label);
+        else recordedAnswers.add(label);
+        recordSelection(recordedAnswers);
+      });
+    });
 
-        if (answers.size > 0) {
-          const selected = [...answers].sort();
-          state.answerRecords[question.id] = {
-            answers: selected,
-            isCorrect: isAnswerCorrect(selected, solution),
-          };
-        } else {
-          delete state.answerRecords[question.id];
-        }
-        saveAnswerRecords(state.answerRecords);
-        render();
+    view.querySelectorAll('select[data-row]').forEach((select) => {
+      select.addEventListener('change', () => {
+        if (state.memorizationMode) return;
+        const row = select.dataset.row;
+        const answers = new Set(record.answers.filter((answer) => !answer.startsWith(row + ':')));
+        if (select.value) answers.add(select.value);
+        const translationOpen = view.querySelector('details').open;
+        recordSelection(answers);
+        view.querySelector('details').open = translationOpen;
+        view.querySelector(`select[data-row="${row}"]`).focus();
       });
     });
   }

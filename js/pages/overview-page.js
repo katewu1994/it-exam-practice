@@ -1,4 +1,4 @@
-import { isAnswerCorrect } from '../core/answers.js';
+import { gradeAnswer } from '../core/answers.js';
 import { loadStudyData } from '../core/data.js';
 import { escapeHtml } from '../core/format.js';
 import { loadAnswerRecords, loadMarkedQuestions } from '../core/storage.js';
@@ -26,8 +26,9 @@ export function initOverviewPage() {
 
     questions.forEach((question) => {
       const record = answerRecords[question.id];
-      if (!record?.answers.length) grouped.unanswered.push(question);
-      else if (isAnswerCorrect(record.answers, solutions.get(question.id))) grouped.correct.push(question);
+      const grade = record?.answers.length ? gradeAnswer(record.answers, solutions.get(question.id)) : null;
+      if (grade === null) grouped.unanswered.push(question);
+      else if (grade) grouped.correct.push(question);
       else grouped.incorrect.push(question);
     });
 
@@ -39,7 +40,7 @@ export function initOverviewPage() {
     markedCount.textContent = markedQuestions.length;
     view.innerHTML = [
       ['已标记', 'marked', markedQuestions, '稍后重点查看的题目'],
-      ['未作答', 'pending', grouped.unanswered, '尚未开始的题目'],
+      [questions.some((question) => question.rows) ? '未完成' : '未作答', 'pending', grouped.unanswered, '尚未完成作答的题目'],
       ['答错', 'incorrect', grouped.incorrect, '建议优先复习'],
       ['答对', 'correct', grouped.correct, '已掌握的题目'],
     ].map(([title, status, items, description]) => `

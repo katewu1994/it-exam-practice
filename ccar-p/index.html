@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN" data-exam="ccar-p">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Claude CCAR-P 中文题库：163 道双语练习题，英文原文在上，下方可展开中文题干与选项。" />
+    <title>Claude CCAR-P 中文题库</title>
+    <link rel="stylesheet" href="../styles.css?v=dual-exams-20260810" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="site-header">
+        <a class="brand" href="?question=1" aria-label="回到第 1 题">
+          <span class="brand-mark">CL</span>
+          <span>CCAR-P <em>中文题库</em></span>
+        </a>
+        <nav class="exam-switcher" aria-label="切换题库">
+          <a href="../aws-cip/">AWS</a>
+          <a href="../ccar-f/">CCAR-F</a>
+          <a class="is-current" href="./" aria-current="page">CCAR-P</a>
+          <a href="../">全部</a>
+        </nav>
+      </header>
+
+      <section class="toolbar" aria-label="题目导航">
+        <label class="search">
+          <span>查找题目</span>
+          <input id="question-search" type="search" placeholder="输入题号，如 84" inputmode="numeric" />
+        </label>
+        <div class="answer-record">
+          <span>已作答 <strong id="answered-count">0</strong> 题 · 答对 <strong id="correct-count">0</strong> 题</span>
+          <a class="overview-link" href="overview.html">答题一览</a>
+          <div class="answer-actions">
+            <button id="clear-answers" class="clear-answers" type="button">清空作答记录</button>
+            <label class="memorization-toggle" for="memorization-mode">
+              <input id="memorization-mode" type="checkbox" />
+              <span>背题版</span>
+            </label>
+          </div>
+        </div>
+        <div class="progress"><span id="current-position">1</span> / <span id="total-count">163</span></div>
+      </section>
+
+      <section id="question-view" aria-live="polite"></section>
+    </main>
+
+    <script type="module" src="../app.js?v=dual-exams-20260810"></script>
+  </body>
+</html>
