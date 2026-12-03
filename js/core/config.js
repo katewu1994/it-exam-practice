@@ -19,6 +19,15 @@ const EXAMS = {
     solutionsPath: '../../data/ccar-f/solutions.json',
     storagePrefix: 'anthropic-ccar-f',
   },
+  'ccar-p': {
+    slug: 'ccar-p',
+    code: 'CCAR-P',
+    title: 'Claude CCAR-P 中文题库',
+    primaryLanguage: 'en',
+    questionsPath: '../../data/ccar-p/questions-zh.json',
+    solutionsPath: '../../data/ccar-p/solutions.json',
+    storagePrefix: 'anthropic-ccar-p',
+  },
 };
 
 const examSlug = document.documentElement.dataset.exam;
