@@ -88,7 +88,13 @@ button, input { font: inherit; }
 
 .choices { display: grid; gap: 10px; padding: 24px 30px; }
 .row-choice { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; padding: 15px; border: 1px solid #dfe6f0; border-radius: 14px; }
-.row-choice span { flex: 1 1 280px; color: #34415a; font-size: 14px; line-height: 1.6; }
+.row-choice > span { flex: 1 1 280px; color: #34415a; font-size: 14px; line-height: 1.6; }
+.yes-no-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+.yes-no-options button { min-width: 72px; min-height: 44px; padding: 6px 12px; color: #34415a; background: white; border: 1px solid #c5d3e7; }
+.yes-no-options button:hover:not(:disabled) { color: #245cac; background: #edf4ff; transform: none; }
+.yes-no-options button[aria-pressed="true"], .yes-no-options button[aria-pressed="true"]:hover { color: white; background: #2866c5; border-color: #2866c5; }
+.yes-no-options button:focus-visible { outline: 2px solid #2866c5; outline-offset: 2px; }
+.yes-no-options button:disabled { opacity: 1; }
 .row-choice select { max-width: 100%; padding: 8px; border: 1px solid #c5d3e7; border-radius: 8px; background: #fff; color: #263653; font: inherit; font-size: 14px; }
 .choice { display: grid; grid-template-columns: 33px 1fr; width: 100%; min-width: 0; gap: 14px; align-items: start; padding: 15px; color: inherit; border: 1px solid #dfe6f0; border-radius: 14px; background: #fff; text-align: left; font-weight: inherit; transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease, background .14s ease; }
 .choice:hover:not(:disabled) { border-color: #9bb9ed; background: #f9fbff; box-shadow: 0 5px 13px #2e538b0c; transform: translateY(-1px); }
@@ -193,6 +199,7 @@ button:disabled { opacity: .42; cursor: not-allowed; }
 .catalog-note { margin: 24px 0 0; color: #7c899d; font-size: 12px; line-height: 1.65; text-align: center; }
 
 @media (max-width: 760px) {
+  .yes-no-options { width: 100%; }
   .shell { width: min(100% - 24px, 1120px); padding-top: 18px; }
   .site-header { min-height: 66px; padding: 13px 16px; margin-bottom: 14px; border-radius: 16px; }
   .header-tag { display: none; }

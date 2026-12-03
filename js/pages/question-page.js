@@ -208,16 +208,18 @@ export function initQuestionPage() {
       });
     });
 
-    view.querySelectorAll('select[data-row]').forEach((select) => {
-      select.addEventListener('change', () => {
+    view.querySelectorAll('[data-row]').forEach((control) => {
+      const isButton = control.tagName === 'BUTTON';
+      control.addEventListener(isButton ? 'click' : 'change', () => {
         if (state.memorizationMode) return;
-        const row = select.dataset.row;
+        const row = control.dataset.row;
         const answers = new Set(record.answers.filter((answer) => !answer.startsWith(row + ':')));
-        if (select.value) answers.add(select.value);
+        const clearRow = isButton && recordedAnswers.has(control.value);
+        if (control.value && !clearRow) answers.add(control.value);
         const translationOpen = view.querySelector('details').open;
         recordSelection(answers);
         view.querySelector('details').open = translationOpen;
-        view.querySelector(`select[data-row="${row}"]`).focus();
+        document.getElementById(control.id).focus({ preventScroll: true });
       });
     });
   }
