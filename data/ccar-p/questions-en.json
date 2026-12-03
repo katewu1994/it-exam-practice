@@ -265,52 +265,6 @@
     ]
   },
   {
-    "id": 11,
-    "category": "Solution Design and Architecture",
-    "prompt": "You are a solution architect designing a Claude-based assistant with access to 60 internal tools across multiple business domains. Loading every tool definition on every request increases token usage and time to first response. Which design pattern best addresses this issue without sacrificing capability breadth?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Increase the maximum context length so all 60 tool definitions fit within a single request without exceeding the limit."
-      },
-      {
-        "label": "B",
-        "text": "Group the 60 tools into five fixed categories and load one category per request based on a static mapping of task type to category."
-      },
-      {
-        "label": "C",
-        "text": "Use a separate model call to condense all 60 tool definitions into a compact index that is prepended to each user turn for tool selection."
-      },
-      {
-        "label": "D",
-        "text": "Apply progressive tool discovery so a curated initial subset is exposed and additional tools are loaded on demand based on the task."
-      }
-    ]
-  },
-  {
-    "id": 12,
-    "category": "Solution Design and Architecture",
-    "prompt": "You are comparing patterns for a batch document-classification job that follows fixed steps: extract metadata classify summarize and persist. Which pattern is the best fit and why?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "A workflow pattern, because the steps are well-defined and predictable per-request token cost is preferred over flexibility."
-      },
-      {
-        "label": "B",
-        "text": "A workflow pattern, because agentic patterns generally cost more per request than a workflow graph, regardless of the task’s structure."
-      },
-      {
-        "label": "C",
-        "text": "An agentic pattern, because agents tend to be more accurate than workflows, so this is a reasonable default choice for most classification tasks."
-      },
-      {
-        "label": "D",
-        "text": "An agentic pattern, because the open-ended planning capability of agents produces more consistent structured outputs than a fixed workflow graph on classification tasks."
-      }
-    ]
-  },
-  {
     "id": 13,
     "category": "Claude Models, Prompting, and Context Engineering",
     "prompt": "You are classifying token-management tactics by where in the request lifecycle each tactic applies. For each of the tactics, select where in the request lifecycle each tactic applies: “Input Preparation”, “Prompt Construction”, or “Output Handling”.",
@@ -627,75 +581,6 @@
     ]
   },
   {
-    "id": 24,
-    "category": "Claude Models, Prompting, and Context Engineering",
-    "prompt": "You are designing a content moderation classifier that processes high volumes of user-generated comments under a tight per-message latency budget using well-defined classification labels. Which model selection best aligns with the workload?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Haiku"
-      },
-      {
-        "label": "B",
-        "text": "Fable"
-      },
-      {
-        "label": "C",
-        "text": "Opus"
-      },
-      {
-        "label": "D",
-        "text": "Sonnet"
-      }
-    ]
-  },
-  {
-    "id": 25,
-    "category": "Claude Models, Prompting, and Context Engineering",
-    "prompt": "You are designing the prompt for a ticket-triage classifier with thirty well-defined categories and clear category descriptions in the prompt. Which technique is most appropriate as the starting point?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "a prompt-chaining setup that routes each ticket through a coarse grouping step before selecting the final category"
-      },
-      {
-        "label": "B",
-        "text": "a chain-of-thought prompt for a routing decision that does not require multi-step reasoning"
-      },
-      {
-        "label": "C",
-        "text": "a zero-shot prompt that specifies the categories with their descriptions and the required output format"
-      },
-      {
-        "label": "D",
-        "text": "a prompt with no category descriptions, expecting the model to infer the category set"
-      }
-    ]
-  },
-  {
-    "id": 26,
-    "category": "Claude Models, Prompting, and Context Engineering",
-    "prompt": "You are reviewing a peer’s draft system prompt that contains contradictory instructions: one section says to never speculate beyond the supplied source, and another says to confidently fill in any gaps. Which response is most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Add a priority-ordering instruction that tells the model to evaluate all available instructions and apply the most contextually appropriate one on each request."
-      },
-      {
-        "label": "B",
-        "text": "Keep both contradictory instructions in place and add a third instruction telling the model to use its best judgment based on the query’s context."
-      },
-      {
-        "label": "C",
-        "text": "Keep both contradictory instructions in place and rely on the model to select which one to follow on each individual request, accepting inconsistent behavior as a result."
-      },
-      {
-        "label": "D",
-        "text": "Resolve the contradiction by removing or rewording the gap-filling instruction so the prompt consistently constrains the model to source-supported content."
-      }
-    ]
-  },
-  {
     "id": 27,
     "category": "Integration",
     "prompt": "You are investigating an MCP server that fails on first launch but succeeds on subsequent runs. The system permission dialogs appeared on first launch. Which response is most appropriate?",
@@ -769,33 +654,6 @@
     ]
   },
   {
-    "id": 30,
-    "category": "Integration",
-    "prompt": "You are compiling factors that should drive the choice between Model Context Protocol (MCP). direct API integration, and agent-to-agent handoff. Which two factors belong on the list? (Choose two.) Each correct answer presents a complete solution.",
-    "choices": [
-      {
-        "label": "A",
-        "text": "whether the integration must be portable across multiple AI clients in the ecosystem"
-      },
-      {
-        "label": "B",
-        "text": "whether the organization has a documented naming convention for internal API endpoints"
-      },
-      {
-        "label": "C",
-        "text": "whether the interaction is stateless and latency-sensitive or stateful and longer-running"
-      },
-      {
-        "label": "D",
-        "text": "whether the underlying transport supports encryption in transit between the integrated services"
-      },
-      {
-        "label": "E",
-        "text": "whether the team has prior implementation experience with any of the candidate protocols"
-      }
-    ]
-  },
-  {
     "id": 31,
     "category": "Integration",
     "prompt": "You are integrating AI-assisted tooling into the teams documentation workflow. The team wants generated documentation that stays grounded in the actual code. Which integration approach best fits this requirement?",
@@ -815,29 +673,6 @@
       {
         "label": "D",
         "text": "Configure subagents that read the relevant code files and draft documentation then have a single reviewer skim only the summary section before publication."
-      }
-    ]
-  },
-  {
-    "id": 32,
-    "category": "Integration",
-    "prompt": "You are selecting a protocol for a single low-latency stateless tool call from a Claude-based assistant to an internal pricing service that already exposes a stable HTTP API. Which integration mechanism is the most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "a bespoke streaming protocol layered over an unrelated asynchronous message bus"
-      },
-      {
-        "label": "B",
-        "text": "a long-lived stateful session protocol maintained between the assistant and the pricing service"
-      },
-      {
-        "label": "C",
-        "text": "an agent-to-agent handoff that introduces another Claude-based agent in front of the pricing service"
-      },
-      {
-        "label": "D",
-        "text": "a direct API call to the existing endpoint with the appropriate scoped credentials"
       }
     ]
   },
@@ -1250,29 +1085,6 @@
     ]
   },
   {
-    "id": 49,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "You are identifying the highest-impact optimization for a deployment whose token cost is dominated by a long, repeated system prompt and a large retrieved context per request. Which optimization most directly targets the dominant cost driver?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Add additional repeated content to the system prompt to give the model more guidance."
-      },
-      {
-        "label": "B",
-        "text": "Increase retrieval depth on every request to maximize recall, worsening the dominant cost driver by adding more retrieved tokens per request rather than reducing them."
-      },
-      {
-        "label": "C",
-        "text": "Switch every request to the heaviest available model to maximize output quality, accepting that higher per-request inference cost compounds rather than addresses the dominant cost driver."
-      },
-      {
-        "label": "D",
-        "text": "Move the long, repeated system prompt into a cacheable prefix and trim retrieved context to the spans relevant to each query."
-      }
-    ]
-  },
-  {
     "id": 50,
     "category": "Evaluation, Testing, and Optimization",
     "prompt": "An operations engineer reports that a Claude-based pipeline began returning malformed JSON responses after a scheduled maintenance window, causing downstream processing failures. Which two investigative steps most directly isolate the root cause? (Choose two.)",
@@ -1327,29 +1139,6 @@
     ]
   },
   {
-    "id": 52,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "You are assessing a Claude-based system whose dominant risk is silent quality drift on safety-relevant outputs after a model-version upgrade. Which assessment activity most directly addresses this risk?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Refresh the adversarial evaluation set before each upgrade with newly written inputs so the scoring reflects current threat patterns."
-      },
-      {
-        "label": "B",
-        "text": "Instrument the production path to capture user reports and flagged outputs so safety regressions are detected after each upgrade."
-      },
-      {
-        "label": "C",
-        "text": "Maintain an adversarial evaluation set with version-attributed scoring so each upgrade is measured against the same set before promotion."
-      },
-      {
-        "label": "D",
-        "text": "Expand the adversarial evaluation set after each upgrade with cases drawn from the newest version’s observed failure modes."
-      }
-    ]
-  },
-  {
     "id": 53,
     "category": "Evaluation, Testing, and Optimization",
     "prompt": "You are integrating human review into a high-volume classification pipeline where reviewing every output is not possible. Which sampling strategy best balances throughput with quality oversight?",
@@ -1396,83 +1185,6 @@
     ]
   },
   {
-    "id": 55,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "You are operating an interactive assistant whose dominant performance constraint is per-turn latency. Quality on routine turns is already acceptable. Which configuration adjustment most directly improves latency without disproportionately damaging quality?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Cache the full corpus in memory ahead of each request."
-      },
-      {
-        "label": "B",
-        "text": "Switch to a smaller model for every turn in place of prompt caching."
-      },
-      {
-        "label": "C",
-        "text": "Reduce retrieval depth to the top-k passages that historically cover the answer, and cache stable system-prompt content."
-      },
-      {
-        "label": "D",
-        "text": "Precompute and cache retrieval embeddings offline, keeping retrieval depth and model tier unchanged."
-      }
-    ]
-  },
-  {
-    "id": 56,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "You are running a controlled experiment to compare two prompts and must complete the design steps before executing the experiment. Which two steps must be completed BEFORE running the experiment with random assignment? (Choose two.) Each correct answer presents part of the solution.",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Document the recommendation, the trade-offs accepted, and the alternatives considered."
-      },
-      {
-        "label": "B",
-        "text": "Monitor interim metrics daily during the experiment and stop as soon as one prompt appears ahead."
-      },
-      {
-        "label": "C",
-        "text": "Define the hypothesis and the primary success metric for the comparison."
-      },
-      {
-        "label": "D",
-        "text": "Decide whether to promote, reject, or iterate the candidate based on the analysis."
-      },
-      {
-        "label": "E",
-        "text": "Determine the minimum detectable effect size and the sample size needed for power."
-      }
-    ]
-  },
-  {
-    "id": 57,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "A pilot AI assistant for procurement specialists shows 89 percent first-response acceptance, but follow-up surveys reveal that specialists frequently override the assistant’s vendor recommendations after consulting unrelated criteria the assistant did not consider. The pilot owner wants to ship the assistant as is, given the strong acceptance rate. Which two discernment-competency observations should you raise BEFORE approving the launch? (Choose two.) Each correct answer presents part of the solution.",
-    "choices": [
-      {
-        "label": "A",
-        "text": "The pilot duration was likely too short to establish reliability across the full year."
-      },
-      {
-        "label": "B",
-        "text": "The unconsidered criteria represent a scope gap in the assistant’s input space directly."
-      },
-      {
-        "label": "C",
-        "text": "Acceptance does not measure whether recommendations are right after specialist review."
-      },
-      {
-        "label": "D",
-        "text": "The survey response rate may not be statistically representative of all the specialists."
-      },
-      {
-        "label": "E",
-        "text": "The acceptance rate, combined with the pilot’s sample size, is enough evidence to proceed without further review."
-      }
-    ]
-  },
-  {
     "id": 58,
     "category": "Evaluation, Testing, and Optimization",
     "prompt": "A research summarization assistant has been deployed for six months. A user has flagged that a generated summary contained a fabricated citation. The product team has asked whether the incident requires architectural action or whether it is an isolated case. Which two Diligence-competency actions should you take? (Choose two.) Each correct answer presents part of the solution.",
@@ -1496,29 +1208,6 @@
       {
         "label": "E",
         "text": "Disable the assistant immediately for all current users without any prior diagnostic analysis."
-      }
-    ]
-  },
-  {
-    "id": 59,
-    "category": "Evaluation, Testing, and Optimization",
-    "prompt": "You are evaluating an evaluation set used to score a Claude-based hiring-support tool. The set is drawn from one geographic region and one tenure band. Which response is most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Continue using the narrow evaluation set drawn from one region and one tenure band because the existing benchmark scores are already high on that subset."
-      },
-      {
-        "label": "B",
-        "text": "Expand the evaluation set to cover the geographic regions and tenure bands the tool will serve, and rescore the system on the expanded set before broader release."
-      },
-      {
-        "label": "C",
-        "text": "Narrow the evaluation sot to a single demographic subgroup to simplify score interpretation."
-      },
-      {
-        "label": "D",
-        "text": "Replace quantitative evaluation with qualitative impressions from a small pilot group."
       }
     ]
   },
@@ -1827,33 +1516,6 @@
     ]
   },
   {
-    "id": 72,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "A research summarization assistant has been deployed for six months. A user has flagged that a generated summary contained a fabricated citation. The product team has asked whether the incident requires architectural action or whether it is an isolated case. Which two Diligence-competency actions should you take? (Choose two.) Each correct answer presents part of the solution.",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Sample recent summaries to estimate the fabrication frequency across the population."
-      },
-      {
-        "label": "B",
-        "text": "Treat the incident as an anecdotal isolated case and take no further investigative action."
-      },
-      {
-        "label": "C",
-        "text": "Review whether citation grounding controls exist anywhere in the current generation pipeline."
-      },
-      {
-        "label": "D",
-        "text": "Disable the assistant immediately for all current users without any prior diagnostic analysis."
-      },
-      {
-        "label": "E",
-        "text": "Communicate to users that the assistant does not fabricate output as a matter of design."
-      }
-    ]
-  },
-  {
     "id": 73,
     "category": "Governance, Safety, and Risk Management",
     "prompt": "You are assessing data-exfiltration risk in a Claude-based assistant that has tools for both internal-document retrieval and outbound HTTP calls. Which scenario most directly indicates a data-exfiltration risk?",
@@ -1896,29 +1558,6 @@
       {
         "label": "D",
         "text": "no escalation criteria at all; the model itself decides on each turn whether to escalate, without explicit confidence thresholds, impact categories, or classifier-based ambiguity flags"
-      }
-    ]
-  },
-  {
-    "id": 75,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "A Claude architect observes that after a recent model-version upgrade, grounded responses began including claims not supported by the retrieved source documents. Which mitigation is most directly targeted at this failure mode?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "replacing the shared API key with per-user OAuth tokens to restrict data access"
-      },
-      {
-        "label": "B",
-        "text": "scoring each new model version against a stable adversarial evaluation set"
-      },
-      {
-        "label": "C",
-        "text": "constraining responses to source-supported content combined with required citations and a verification step"
-      },
-      {
-        "label": "D",
-        "text": "treating retrieved data as untrusted and applying input classifiers at ingestion time"
       }
     ]
   },
@@ -2359,125 +1998,6 @@
     ]
   },
   {
-    "id": 93,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are configuring tool permissions for a Claude-based assistant. The assistant’s defined responsibilities require read access to a knowledge base and write access to a draft queue, and nothing else. Which scoping design best applies least privilege?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Allow-list every read tool in the catalog globally, and scope only the write-draft-queue tool to the assistant’s specific role."
-      },
-      {
-        "label": "B",
-        "text": "Per-role allow-list of exactly the read-knowledge-base and write-draft-queue tools, enforced at the orchestration layer."
-      },
-      {
-        "label": "C",
-        "text": "Scope the assistant to the knowledge-base and draft-queue tools, granting both read and write on each for operational flexibility."
-      },
-      {
-        "label": "D",
-        "text": "Allow access to all tools with read permissions globally, restricting only write permissions to the draft-queue tool."
-      }
-    ]
-  },
-  {
-    "id": 94,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are reviewing a customer-support agent’s configuration. Each candidate tool falls into one of four categories: (1) required to complete defined tasks, (2) frequently used and reduces hand-offs, (3) occasionally useful for unrelated work, (4) speculative future utility. Which categories should typically remain in the agent configuration?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Category 1 only, because least privilege means the minimal set that completes defined tasks."
-      },
-      {
-        "label": "B",
-        "text": "Categories 1, 2, and 3, because retaining occasionally useful tools avoids reconfiguring the agent when new requests arrive."
-      },
-      {
-        "label": "C",
-        "text": "Categories 1 and 2 only, because they map to defined tasks and the agent’s regular hand-offs."
-      },
-      {
-        "label": "D",
-        "text": "All 4 categories, because broader tool access tends to help agent performance, whether or not a tool maps to a defined task."
-      }
-    ]
-  },
-  {
-    "id": 95,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "A security team is evaluating two proposed controls. Control A adds an outbound tool allow-list with destination restrictions and per-call review. Control B scores responses against a stable adversarial evaluation set after each model-version change. Which two risk categories are correctly matched to these controls? (Choose two.)",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Control B → undetected behavioral regression following a model change"
-      },
-      {
-        "label": "B",
-        "text": "Control B → unauthorized data leaving the system through tool invocations"
-      },
-      {
-        "label": "C",
-        "text": "Control A → unauthorized data leaving the system through tool invocations"
-      },
-      {
-        "label": "D",
-        "text": "Control A → prompt injection from adversarial content in retrieved data"
-      },
-      {
-        "label": "E",
-        "text": "Control A → undetected behavioral regression following a model change"
-      }
-    ]
-  },
-  {
-    "id": 96,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are a platform architect designing an internal Claude-based assistant that serves both finance analysts and external auditors. Each population must access only documents permitted by their role. Where should role-based access control be enforced in the pipeline?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "at the retrieval layer, before any role-restricted content reaches the prompt construction step or the model"
-      },
-      {
-        "label": "B",
-        "text": "inside the system prompt as a natural-language instruction that names the specific role-based access groups Claude should treat as unauthorized"
-      },
-      {
-        "label": "C",
-        "text": "at the retrieval layer, but relying on a single organization-wide access token shared across all roles rather than per-role scoping"
-      },
-      {
-        "label": "D",
-        "text": "after the response is generated, by post-filtering content that should not have been retrieved"
-      }
-    ]
-  },
-  {
-    "id": 97,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are defining escalation criteria for ambiguous cases in an automated workflow. Which set of criteria best supports consistent escalation?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "case age and the requester’s department, applied inconsistently across teams with no confidence threshold or classifier-based ambiguity flag"
-      },
-      {
-        "label": "B",
-        "text": "prior customer complaints and the requesting user’s seniority level, with no confidence threshold or content-classifier ambiguity flag"
-      },
-      {
-        "label": "C",
-        "text": "confidence threshold below a defined level, presence of high-impact decision categories, ambiguity flags raised by content classifiers, and the user’s explicit request for review"
-      },
-      {
-        "label": "D",
-        "text": "a confidence threshold below a defined level and the on-call engineer’s personal preference, with no defined impact category or ambiguity-flag criterion"
-      }
-    ]
-  },
-  {
     "id": 98,
     "category": "Governance, Safety, and Risk Management",
     "prompt": "A customer support team has proposed delegating customer refund decisions to a Claude-driven workflow with no human review for less expensive refunds. The team’s reasoning is that small refunds are low-risk and human review would erase the efficiency gain. Which Delegation-competency principle should guide your response?",
@@ -2497,75 +2017,6 @@
       {
         "label": "D",
         "text": "A Delegation scope should include human review on every decision the workflow produces, regardless of transaction size."
-      }
-    ]
-  },
-  {
-    "id": 99,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are defining where human review must remain in a planned automated pipeline. Which placement reflects sound human-in-the-loop design?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Place a human reviewer between the model’s output and any high-impact, irreversible action."
-      },
-      {
-        "label": "B",
-        "text": "Place a human reviewer between the model’s output and any action a confidence score marks as uncertain."
-      },
-      {
-        "label": "C",
-        "text": "Place a human reviewer between each incoming request and the model so inputs are checked before generation."
-      },
-      {
-        "label": "D",
-        "text": "Place a human reviewer between the model’s output and every action regardless of impact or reversibility."
-      }
-    ]
-  },
-  {
-    "id": 100,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are preparing a HIPAA-eligible deployment for a healthcare customer. Which configuration supports HIPAA compliance using Anthropic-offered tools?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Claude Pro with no signed Business Associate Agreement, since a paid consumer subscription is assumed to meet HIPAA requirements out of the box"
-      },
-      {
-        "label": "B",
-        "text": "Claude Enterprise with a signed Business Associate Agreement, Zero Data Retention enabled, and audit logging configured for compliance tracking"
-      },
-      {
-        "label": "C",
-        "text": "Claude Team with a signed Business Associate Agreement but Zero Data Retention left disabled and audit logging not yet configured for the deployment"
-      },
-      {
-        "label": "D",
-        "text": "an ad-hoc personal Claude account used by individual clinicians for PHI-related tasks, with no Business Associate Agreement, no Zero Data Retention, and no audit logging configured"
-      }
-    ]
-  },
-  {
-    "id": 101,
-    "category": "Governance, Safety, and Risk Management",
-    "prompt": "You are defining transparency practices for a customer-facing assistant whose responses are materially shaped by AI. Which transparency practice most directly supports responsible deployment?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Disclose AI involvement only to internal staff and operators while withholding that information from the end users whose interactions are materially shaped by the AI system."
-      },
-      {
-        "label": "B",
-        "text": "Disclose AI involvement in the terms of service at signup and rely on that single notice to cover all subsequent interactions."
-      },
-      {
-        "label": "C",
-        "text": "Disclose AI involvement to end users in line with the organization’s transparency policy and provide a documented path to reach a human when needed."
-      },
-      {
-        "label": "D",
-        "text": "Refuse to answer any user question about how the responses were produced or whether AI was involved treating the AI’s role as confidential operational information."
       }
     ]
   },
@@ -3100,29 +2551,6 @@
     ]
   },
   {
-    "id": 124,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are identifying signals that a deployment should re-enter design rather than continue iterating in place. Which signal most directly indicates the need for a new design cycle?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "A minor copy edit is requested in a customer-facing string within the existing UI, which can be handled as a localized content change without altering component responsibilities or contracts."
-      },
-      {
-        "label": "B",
-        "text": "A runbook step requires a clarification edit to improve on-call guidance accuracy, which can be handled as a documentation update without changes to component responsibilities or core contracts."
-      },
-      {
-        "label": "C",
-        "text": "A dashboard alert threshold needs a small numerical adjustment to reduce false-positive noise, which can be handled as an operational configuration change without a new design cycle."
-      },
-      {
-        "label": "D",
-        "text": "The systems current architecture cannot meet the new requirements without changes to component responsibilities or core contracts."
-      }
-    ]
-  },
-  {
     "id": 125,
     "category": "Stakeholder Communication and Lifecycle Management",
     "prompt": "You are listing characteristics of strong architectural-decision communication. Which two characteristics belong on the list? (Choose two.) Each correct answer presents a complete solution.",
@@ -3269,121 +2697,6 @@
       {
         "label": "D",
         "text": "Statement 1: Transformation; Statement 2: Productivity; Statement 3: Solution Cost; Statement 4: Efficiency"
-      }
-    ]
-  },
-  {
-    "id": 131,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are transitioning a Claude-based deployment from design into implementation. Which handoff package most directly supports a clean transition?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "architecture overview, ADRs, component contracts, evaluation framework with reference set, runbooks, on-call playbook, and known limitations"
-      },
-      {
-        "label": "B",
-        "text": "an architecture overview and component contracts, with the evaluation framework and on-call playbook left for the implementation team to create after handoff"
-      },
-      {
-        "label": "C",
-        "text": "an architecture overview delivered verbally in a kickoff meeting, with no written component contracts, evaluation framework, or runbooks to accompany it"
-      },
-      {
-        "label": "D",
-        "text": "a project charter and stakeholder sign-off record, treated as sufficient governance to proceed with implementation"
-      }
-    ]
-  },
-  {
-    "id": 132,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are selecting the documentation set that should accompany a Claude-based deployment at handoff. Which set is most complete?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "the original design proposal, its review comments, meeting notes from design sessions, and the approved requirements document"
-      },
-      {
-        "label": "B",
-        "text": "user-facing release notes, a marketing one-pager describing the deployment, and a customer FAQ"
-      },
-      {
-        "label": "C",
-        "text": "a project retrospective document, a lessons-learned summary, and a list of contributors"
-      },
-      {
-        "label": "D",
-        "text": "architecture overview, ADRs, component-level diagrams, runbooks for common operations, on-call playbook, and a list of known limitations"
-      }
-    ]
-  },
-  {
-    "id": 133,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are reviewing a peer’s draft ADR. The ADR states the decision and the technical detail but does not state the alternatives considered or the trade-offs accepted. Which response is most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Ask the author to link the design-discussion thread in place of a written alternatives section."
-      },
-      {
-        "label": "B",
-        "text": "Ask the author to add the alternatives considered and the trade-offs accepted before publishing the ADR."
-      },
-      {
-        "label": "C",
-        "text": "Approve the ADR as written since the decision is documented, treating the missing alternatives and trade-offs as unnecessary detail."
-      },
-      {
-        "label": "D",
-        "text": "Publish the ADR as written and open a follow-up task to add alternatives in a later revision."
-      }
-    ]
-  },
-  {
-    "id": 134,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are responding to a stakeholder request that adds significant scope to a deployment already in flight. Which response best aligns expectations while respecting the stakeholder’s underlying need?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Acknowledge the request, explain that the current release is locked, and offer to revisit it once the deployment has shipped."
-      },
-      {
-        "label": "B",
-        "text": "Accept the additional scope into the current release, extend the timeline to absorb it, and notify the affected teams of the new date."
-      },
-      {
-        "label": "C",
-        "text": "Acknowledge the request, name the scope and timeline implications transparently, and propose options for the stakeholder to choose."
-      },
-      {
-        "label": "D",
-        "text": "Acknowledge the request, add it to the backlog with a note on its origin, and confirm that it will be considered in the next planning cycle."
-      }
-    ]
-  },
-  {
-    "id": 135,
-    "category": "Stakeholder Communication and Lifecycle Management",
-    "prompt": "You are presenting an architectural decision to a mixed audience that includes an executive sponsor and the engineering leads who will implement the decision. Which presentation strategy best serves both audiences?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Open with a deep technical dive into implementation details for the engineering leads."
-      },
-      {
-        "label": "B",
-        "text": "Announce the chosen decision and move directly to implementation planning."
-      },
-      {
-        "label": "C",
-        "text": "Lead with the decision, the business outcomes it serves, and the trade-offs accepted, follow with the technical rationale, alternatives, and implementation implications for the engineering audience."
-      },
-      {
-        "label": "D",
-        "text": "Present a single undifferentiated narrative that addresses technical and business concerns with equal weight throughout, treating both audiences as requiring the same depth on every section."
       }
     ]
   },
@@ -3903,52 +3216,6 @@
     ]
   },
   {
-    "id": 157,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are reviewing a peer’s Claude Code permission rules for an enterprise rollout. The rules grant unrestricted Bash access to all projects across all developers. Which response is most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Approve the unrestricted Bash access as written on the grounds that narrowing the rules would add configuration complexity, accepting the full attack surface for all engineers across all projects."
-      },
-      {
-        "label": "B",
-        "text": "Replace unrestricted Bash with narrowly-scoped tool patterns that allow only the specific commands the workflows require, and add explicit deny rules for sensitive operations."
-      },
-      {
-        "label": "C",
-        "text": "Add unrestricted access to additional tool categories as well, so that Bash is not asymmetrically more permissive than other tools, expanding the attack surface further in the name of consistency."
-      },
-      {
-        "label": "D",
-        "text": "Disable all permission rules for the enterprise rollout so every command across every project runs without any tool-pattern scoping or explicit deny rules for sensitive operations."
-      }
-    ]
-  },
-  {
-    "id": 158,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are integrating AI-assisted tooling into the teams documentation workflow. The team wants generated documentation that stays grounded in the actual code. Which integration approach best fits this requirement?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Disable all filesystem and code-search tools so the subagents cannot read any repository code, accepting that documentation generation will be entirely disconnected from the actual implementation."
-      },
-      {
-        "label": "B",
-        "text": "Generate documentation from the model’s training-data recall without reading any of the actual repository code, accepting that the output will not reflect the current implementation."
-      },
-      {
-        "label": "C",
-        "text": "Configure subagents that read the relevant code files via filesystem and code-search tools, generate the documentation, and emit changes through the teams normal review workflow."
-      },
-      {
-        "label": "D",
-        "text": "Have the subagents publish generated documentation directly to the public-facing site without passing through the team’s normal review workflow or any human approval step."
-      }
-    ]
-  },
-  {
     "id": 159,
     "category": "Developer Productivity and Operational Enablement",
     "prompt": "You are supporting an engineer whose newly added MCP server does not appear in their Claude Code session. Which diagnostic step should be tried first?",
@@ -3968,98 +3235,6 @@
       {
         "label": "D",
         "text": "Verify the MCP server is registered using the listing command, then reconnect the session if needed, since configuration changes typically require a restart to take effect."
-      }
-    ]
-  },
-  {
-    "id": 160,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are preparing an operational runbook for a Claude-based service. Which content is essential to include in the runbook?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "a post-incident review template, a historical incident log, blameless retrospective guidelines, and a tracker for follow-up action items"
-      },
-      {
-        "label": "B",
-        "text": "a general on-call rotation schedule, a team contact list, shift handoff notes, and paging preferences for each responder"
-      },
-      {
-        "label": "C",
-        "text": "a glossary of system architecture terms, a service dependency map, a component ownership table, and diagrams of data flow between services"
-      },
-      {
-        "label": "D",
-        "text": "common alerts and their triage steps, escalation paths, rollback procedures, and references to the relevant dashboards and logs"
-      }
-    ]
-  },
-  {
-    "id": 161,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are supporting an engineer whose Claude Code session reports a permission denial when the engineer expected the action to be allowed. Which resolution step is most appropriate?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Add a broad allow-list entry at the user scope so the action is permitted in this session and in all future sessions."
-      },
-      {
-        "label": "B",
-        "text": "Inspect the active permission rules across all scopes to identify which rule is denying the action and confirm whether it should be amended."
-      },
-      {
-        "label": "C",
-        "text": "Amend the permission rules at the local scope to allow the action, then re-run it to confirm the denial no longer occurs."
-      },
-      {
-        "label": "D",
-        "text": "Run the action outside Claude Code and paste the output back into the session so the engineer can continue without interruption."
-      }
-    ]
-  },
-  {
-    "id": 162,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are diagnosing a Claude Code session whose subagent uses 50,000 tokens of context before the engineer types a single message. Which root cause is most likely?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "A retrieved-context preload step runs automatically at session start, pulling in reference documents that occupy context budget before the engineer types anything."
-      },
-      {
-        "label": "B",
-        "text": "A verbose system prompt with extensive background instructions is loaded at session start, consuming a large share of the context budget before the first message."
-      },
-      {
-        "label": "C",
-        "text": "A large project-scoped CLAUDE.md file is loaded automatically at session start, contributing substantial content to the context budget before any message is typed."
-      },
-      {
-        "label": "D",
-        "text": "Many MCP servers are configured, each contributing tool definitions to the context budget; Tool Search is not enabled, so all definitions load upfront."
-      }
-    ]
-  },
-  {
-    "id": 163,
-    "category": "Developer Productivity and Operational Enablement",
-    "prompt": "You are supporting a team whose Claude Code sessions consistently load 60 or more MCP tools from many servers, exhausting context budget before the session begins. Which adjustment most directly addresses this issue without removing capability?",
-    "choices": [
-      {
-        "label": "A",
-        "text": "Automate the review of the server list before each session and disable servers the engineer thinks are unneeded for that day’s task."
-      },
-      {
-        "label": "B",
-        "text": "Enable Tool Search so tool definitions are deferred and discovered on demand rather than loaded into context upfront."
-      },
-      {
-        "label": "C",
-        "text": "Raise the session’s context window to a larger model tier so all tool definitions fit within the available budget."
-      },
-      {
-        "label": "D",
-        "text": "Split the workflow across more sessions, each connecting to a smaller subset of servers, so no single session loads every tool definition."
       }
     ]
   }

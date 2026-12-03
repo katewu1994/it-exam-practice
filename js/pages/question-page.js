@@ -1,5 +1,5 @@
 import { gradeAnswer, refreshAnswerRecords } from '../core/answers.js';
-import { EXAM } from '../core/config.js';
+import { canonicalQuestionId, EXAM } from '../core/config.js';
 import { loadStudyData } from '../core/data.js';
 import { displayedAnswer, displayedOptionLabel, escapeHtml, formatExplanation } from '../core/format.js';
 import {
@@ -77,17 +77,18 @@ export function initQuestionPage() {
   memorizationToggle.checked = state.memorizationMode;
 
   function updateAnsweredCount() {
-    const records = Object.values(state.answerRecords);
+    const records = state.questions.map(({ id }) => state.answerRecords[id]).filter(Boolean);
     answeredCount.textContent = records.filter((record) => record.answers.length > 0 && record.isCorrect !== null).length;
     correctCount.textContent = records.filter((record) => record.isCorrect === true).length;
   }
 
   function render() {
     const requestedId = currentId();
-    const question = state.questions.find((item) => item.id === requestedId) ?? state.questions[0];
+    const retainedId = canonicalQuestionId(requestedId);
+    const question = state.questions.find((item) => item.id === retainedId) ?? state.questions[0];
     if (!question) return;
 
-    if (requestedId !== question.id) location.replace(questionUrl(question.id));
+    if (requestedId !== question.id) history.replaceState(null, '', questionUrl(question.id));
     const currentIndex = state.questions.findIndex((item) => item.id === question.id);
     const previous = state.questions[currentIndex - 1];
     const next = state.questions[currentIndex + 1];
@@ -225,7 +226,8 @@ export function initQuestionPage() {
   }
 
   search.addEventListener('change', () => {
-    const question = state.questions.find((item) => item.id === Number(search.value));
+    const id = canonicalQuestionId(Number(search.value));
+    const question = state.questions.find((item) => item.id === id);
     if (question) location.href = questionUrl(question.id);
     else search.value = currentId();
   });

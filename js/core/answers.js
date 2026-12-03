@@ -12,6 +12,7 @@ export function gradeAnswer(answers, solution) {
 
 export function refreshAnswerRecords(answerRecords, solutions) {
   Object.entries(answerRecords).forEach(([id, record]) => {
-    record.isCorrect = gradeAnswer(record.answers, solutions.get(Number(id)));
+    const solution = solutions.get(Number(id));
+    if (solution) record.isCorrect = gradeAnswer(record.answers, solution);
   });
 }
