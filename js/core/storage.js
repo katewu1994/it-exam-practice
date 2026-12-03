@@ -1,4 +1,4 @@
-import { STORAGE_KEYS } from './config.js';
+import { canonicalQuestionId, STORAGE_KEYS } from './config.js';
 
 export function loadAnswerRecords() {
   try {
@@ -43,7 +43,7 @@ export function loadMarkedQuestions() {
   try {
     const stored = JSON.parse(localStorage.getItem(STORAGE_KEYS.markedQuestions) || '[]');
     if (!Array.isArray(stored)) return new Set();
-    return new Set(stored.filter((id) => Number.isInteger(id) && id > 0));
+    return new Set(stored.filter((id) => Number.isInteger(id) && id > 0).map(canonicalQuestionId));
   } catch {
     return new Set();
   }
